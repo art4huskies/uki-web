@@ -1,0 +1,18 @@
+/* Vánoční pohlednice Uki – PF 2027 */
+.uki-pf-expired .uki-pf{display:none!important}
+.uki-pf{max-width:920px;margin:32px auto 0;border-radius:26px;overflow:hidden;background:#101b3d;color:#fff4d8;border:1px solid rgba(145,163,203,.38);box-shadow:0 15px 44px rgba(18,30,58,.23);position:relative;isolation:isolate;text-align:center}
+.uki-pf__title{margin:0;padding:24px 12px 20px;font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(1.65rem,4vw,2.7rem);line-height:1.13;color:#fff0d4;background:linear-gradient(180deg,#131e3d,#182a51);text-shadow:0 2px 12px rgba(255,209,127,.15)}
+.uki-pf__title span{display:block;font-size:.73em;margin-top:.18em}
+.uki-pf__scene{position:relative;overflow:hidden;isolation:isolate;line-height:0;background:#233966}
+.uki-pf__scene img{display:block;width:100%;height:auto;aspect-ratio:1500/844;object-fit:contain}
+.uki-pf__weather{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.uki-pf__glow{position:absolute;left:var(--x);top:var(--y);width:5.7%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,245,197,.8) 0%,rgba(255,185,69,.32) 29%,rgba(255,185,69,.13) 50%,transparent 73%);mix-blend-mode:screen;opacity:.35;animation:uki-pf-glow var(--duration) ease-in-out var(--delay) infinite}
+.uki-pf__flake{position:absolute;top:-3%;left:var(--x);width:var(--size);height:var(--size);border-radius:50%;background:#fff;filter:drop-shadow(0 0 2px rgba(228,243,255,.55));animation:uki-pf-snow var(--duration) linear var(--delay) infinite;opacity:var(--alpha)}
+@keyframes uki-pf-glow{0%,100%{opacity:.16}45%{opacity:.72}72%{opacity:.38}}
+@keyframes uki-pf-snow{0%{top:-3%;transform:translateX(0);opacity:0}10%{opacity:var(--alpha)}52%{transform:translateX(calc(var(--drift)*.35))}90%{opacity:var(--alpha)}100%{top:103%;transform:translateX(var(--drift));opacity:0}}
+.uki-pf__pause{position:absolute;right:9px;bottom:9px;display:grid;place-items:center;width:34px;height:34px;padding:0;line-height:1;background:rgba(15,27,54,.74);color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:50%;cursor:pointer;font-size:15px;z-index:2}
+.uki-pf__pause[hidden]{display:none}
+.uki-pf__pause:hover,.uki-pf__pause:focus-visible{background:#14284d;outline:2px solid #fff4d8;outline-offset:2px}
+.uki-pf[data-paused="true"] .uki-pf__flake,.uki-pf[data-paused="true"] .uki-pf__glow{animation-play-state:paused}
+@media(max-width:600px){.uki-pf{border-radius:18px;margin-top:24px}.uki-pf__title{padding:18px 8px 15px}.uki-pf__pause{width:30px;height:30px;right:7px;bottom:7px}}
+@media(prefers-reduced-motion:reduce){.uki-pf__flake{display:none}.uki-pf__glow{animation:none;opacity:.25}.uki-pf__pause{display:none!important}}
